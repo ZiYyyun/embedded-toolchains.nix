@@ -27,7 +27,7 @@
 - 尚未接入公共二进制缓存、定期自动更新和项目模板。
 - 原 NixOS 仓库尚未切换为消费本项目。
 - 未执行 USB/串口/调试探针/硬件烧录测试。
-- public flake 仅对 LuaTools、rkboot 和 rkbin 放行 unfree 求值；再分发仍遵守上游许可。Nordic 厂商工具需用户自行配置许可。
+- public flake 对 LuaTools、rkboot、rkbin 以及尚未获开源授权的自有辅助脚本放行 unfree 求值；再分发仍遵守上游许可。Nordic 厂商工具需用户自行配置许可。
 - Wine GUI 以及厂商安装脚本会操作用户目录，只有显式执行才运行。
 
 ## 本地验证

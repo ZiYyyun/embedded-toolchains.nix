@@ -26,6 +26,9 @@ pkgs.rustPlatform.buildRustPackage {
   '';
   # 测试需串口/网络设备，构建环境跑不了。
   doCheck = false;
+  postInstall = ''
+    install -Dm644 LICENSE "$out/share/licenses/luatos-cli/LICENSE"
+  '';
   meta = with lib; {
     description = "LuatOS CLI - multi-chip flashing/log/project tool (Air780EPM etc.)";
     homepage = "https://gitee.com/openLuat/luatos-cli";

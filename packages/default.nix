@@ -8,7 +8,8 @@
     pkgs.runCommand "riscv64-unknown-elf-compat"
       {
         meta.description = "Compatibility aliases for the selected RISC-V embedded compiler";
-        meta.license = pkgs.lib.licenses.mit;
+        # No license was granted for repository-owned helper code.
+        meta.license = pkgs.lib.licenses.unfree;
         meta.platforms = pkgs.lib.platforms.linux;
       }
       ''
@@ -37,6 +38,14 @@
     text = ''
       exec bash ${../scripts/jieli-setup.sh} "$@"
     '';
-    meta.description = "Explicit installer and SDK selector for Jieli development";
+    meta = {
+      description = "Jieli setup helper (vendor toolchain and SDKs not included)";
+      longDescription = "Downloads vendor files only when explicitly run by the user. The helper contains no vendor compiler, SDK or firmware; their licenses remain separate.";
+      homepage = "https://github.com/ZiYyyun/embedded-toolchains.nix";
+      mainProgram = "jieli-setup";
+      # The owner has not granted an open-source license for this helper.
+      license = pkgs.lib.licenses.unfree;
+      platforms = pkgs.lib.platforms.linux;
+    };
   };
 }

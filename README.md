@@ -25,4 +25,4 @@ nix build github:ZiYyyun/embedded-toolchains.nix#luatos-utils
 
 杰理运行 `jieli-setup` 初始化、`jcd` 切换 SDK；SEGGER 设置 `SEGGER_JLINK_HOME` 后运行 `jlink-exe`；ESP 项目运行 `esp-configure-vscode` 配置编辑器。
 
-[实施计划](plan.md) · [支持与验证](docs/support.md) · [3rd-party Flakes 收录](docs/search-index.md) · [来源与许可](docs/provenance.md)
+[实施计划](plan.md) · [支持与验证](docs/support.md) · [3rd-party Flakes 收录](docs/search-index.md) · [来源](docs/provenance.md) · [许可核查](docs/licensing.md)

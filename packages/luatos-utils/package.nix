@@ -22,6 +22,7 @@ pkgs.stdenv.mkDerivation {
     gcc -O2 -o mkscriptbin utils/mkscriptbin.c
   '';
   installPhase = ''
+    install -Dm644 LICENSE "$out/share/licenses/luatos-utils/LICENSE"
     mkdir -p $out/bin
     cp mkscriptbin $out/bin/
   '';

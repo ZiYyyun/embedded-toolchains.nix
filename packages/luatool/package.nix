@@ -18,6 +18,8 @@ pkgs.stdenv.mkDerivation {
   };
   dontBuild = true;
   installPhase = ''
+    install -Dm644 ${../../third-party-licenses/GPL-3.0.txt} "$out/share/licenses/luatool/GPL-3.0.txt"
+    install -Dm644 LICENSE "$out/share/licenses/luatool/LICENSE"
     mkdir -p $out/bin $out/lib/luatool
     cp -r luatool $out/lib/
     cat > $out/bin/luatool <<EOF

@@ -178,3 +178,5 @@ CI 已添加基础求值及构建检查。luatos-cli 构建、flake-info 兼容�
 ## 收录前验证进展
 
 Rust CLI 已在 CI 中完成真实构建和 --help 检查（提交 8dadf01）。工作流现包含禁止 IFD 的求值、脚本镜像生成、交叉编译、Rust CLI 和官方 flake-info 检查；后者使用公开 GitHub 提交引用并保存 JSON artifact。README 已加入项目头图及厂商/主控与工具链对照表。最新结果以 Actions 为准，收录申请只在提交对应的 CI 全绿后发起。
+
+许可核查：docs/licensing.md 记录已核实的上游条款与证据。自有 helper 尚未获得开源授权，保留索引申请并如实标记 unfree；不把杰理无需激活 license 文件误解为二进制再分发授权。开源原生包随安装结果保留许可证文本。CI 对全部索引记录检查许可非空及 package_problems 为空。

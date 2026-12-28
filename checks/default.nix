@@ -1,15 +1,18 @@
 { pkgs, tools }:
 {
   luatos-cli-help = pkgs.runCommand "luatos-cli-help" { } ''
+    test -s ${tools.luatos-cli}/share/licenses/luatos-cli/LICENSE
     ${tools.luatos-cli}/bin/luatos-cli --help > "$out"
     grep -qi 'usage' "$out"
   '';
   luatool-help = pkgs.runCommand "luatool-help" { } ''
+    test -s ${tools.luatool}/share/licenses/luatool/LICENSE
     ${tools.luatool}/bin/luatool --help > "$out"
     grep -qi 'usage' "$out"
   '';
   # Exercise the real image builder using a small Lua script and its output.
   script-image = pkgs.runCommand "luatos-script-image" { } ''
+    test -s ${tools.luatos-utils}/share/licenses/luatos-utils/LICENSE
     mkdir scripts
     echo 'print("embedded smoke")' > scripts/main.lua
     ${tools.luatos-utils}/bin/mkscriptbin scripts

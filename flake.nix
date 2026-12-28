@@ -25,6 +25,8 @@
           pkg:
           builtins.elem (nixpkgs.lib.getName pkg) [
             "luatools"
+            "jieli-setup"
+            "riscv64-unknown-elf-compat"
             "rkboot"
             "rkbin"
           ];

@@ -28,7 +28,7 @@ jobs:
         run: |
           nix run --accept-flake-config github:NixOS/nixos-search#flake-info -- \
             --json flake "github:$GITHUB_REPOSITORY/$GITHUB_SHA" > "$RUNNER_TEMP/flake-info.json"
-          jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/flake-info.json"
+          jq -e 'type == "array" and length > 0 and all(.[]; .type == "package" and (.package_license | length > 0) and (.package_problems | length == 0))' "$RUNNER_TEMP/flake-info.json"
       - uses: actions/upload-artifact@v4
         with:
           name: flake-info
