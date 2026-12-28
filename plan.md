@@ -102,7 +102,7 @@ ESP：至少执行一个固定最小项目的配置和构建，记录目标芯�
 
 缓存：优先评估托管 Nix 缓存服务，确定账号、存储及访问条件后接入。可信分支构建完成再上传；fork PR 不获取发布凭据。不得提交凭据到仓库。
 
-## NixOS Search 收录
+## NixOS Search 3rd-party Flakes 收录
 
 GitHub 公开仓库可以被用户直接以 flake URL 引用，但不自动进入 NixOS Search。
 
@@ -113,7 +113,7 @@ nix run github:nixos/nixos-search#flake-info -- \
   --json flake github:ZiYyyun/embedded-toolchains.nix
 ```
 
-通过后向 NixOS/nixos-search 的 flakes/manual.toml 提交 PR，申请 Flakes 索引收录。是否收录由上游决定；默认 nixpkgs 包搜索需要另外向 nixpkgs 提交软件包。
+通过后向 NixOS/nixos-search 的 flakes/manual.toml 提交 PR，申请 **3rd-party Flakes** 索引收录。是否收录由上游决定；默认 nixpkgs 包搜索需要另外向 nixpkgs 提交软件包。
 
 索引可能拒绝仅重复 nixpkgs 的包集合，应突出独立包和实际厂商适配价值。求值不得依赖 IFD；受限包不能阻断整个公共包集索引。devShell 不作为独立软件包搜索收录的替代品。
 
@@ -123,13 +123,13 @@ nix run github:nixos/nixos-search#flake-info -- \
 
 - [x] 创建独立本地 Git 仓库。
 - [x] 根据现有工作区编写迁移清单与本计划。
-- [ ] 公开发布 GitHub 仓库并推送初始文档。
+- [x] 公开发布 GitHub 仓库并推送初始文档。
 
 ### P1：提取与复现
 
-- [ ] 创建 flake.nix/flake.lock，固定迁移基线输入。
-- [ ] 提取共享 helper 和十个开发环境，复制必要脚本及补丁。
-- [ ] 拆分三个 LuatOS 原生包并迁移可选 Wine 包。
+- [x] 创建 flake.nix/flake.lock，固定迁移基线输入。
+- [x] 提取共享 helper 和十个开发环境，复制必要脚本及补丁。
+- [x] 拆分三个 LuatOS 原生包并迁移可选 Wine 包。
 - [ ] 完成固定源、元数据、命令入口及显式初始化整理。
 
 验收：新仓库不引用旧仓库路径；十个 shell 可以求值，支持的独立包构建及启动检查通过；干净用户环境无需个人配置即可使用；受限工具报告清晰的安装前提。
@@ -166,3 +166,9 @@ nix run github:nixos/nixos-search#flake-info -- \
 - 搜索收录流程与标准：https://github.com/NixOS/nixos-search#adding-flakes
 - 原仓库嵌入式文档：https://github.com/ZiYyyun/ZiYyun-NixOSConfiguration/blob/main/wiki/Dev-Embedded-Toolchains.md
 - ESP 上游适配：https://github.com/mirrexagon/nixpkgs-esp-dev
+
+## 首批实现进展
+
+独立 flake 与十个 shell 已在禁止 IFD 的条件下通过完整求值。luatool、luatos-utils、jieli-setup、riscv64-compat 已构建；ARM/RISC-V 最小对象编译与别名启动检查通过。ESP 使用固定版本的本地工具清单消除上游 IFD；编辑器配置命令已验证保留用户设置与备份保护。
+
+CI 已添加基础求值及构建检查。luatos-cli 构建、flake-info 兼容性验证、GUI 与硬件验证状态见 docs/support.md。搜索目标固定为 3rd-party Flakes，申请片段和流程见 docs/search-index.md。尚未提交收录 PR、配置缓存或切换原系统仓库。
