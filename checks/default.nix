@@ -1,5 +1,9 @@
 { pkgs, tools }:
 {
+  luatos-cli-help = pkgs.runCommand "luatos-cli-help" { } ''
+    ${tools.luatos-cli}/bin/luatos-cli --help > "$out"
+    grep -qi 'usage' "$out"
+  '';
   luatool-help = pkgs.runCommand "luatool-help" { } ''
     ${tools.luatool}/bin/luatool --help > "$out"
     grep -qi 'usage' "$out"

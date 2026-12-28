@@ -14,3 +14,4 @@ jobs:
       - run: nix flake check --no-build --option allow-import-from-derivation false
       - run: nix build .#checks.x86_64-linux.luatool-help .#checks.x86_64-linux.script-image --no-link
       - run: nix build .#checks.x86_64-linux.cross-compilers .#checks.x86_64-linux.compiler-alias --no-link
+      - run: nix build .#checks.x86_64-linux.luatos-cli-help --no-link --print-build-logs
