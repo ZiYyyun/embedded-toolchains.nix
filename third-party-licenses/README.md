@@ -1,3 +1,6 @@
 # Third-party license texts
 
-GPL-3.0.txt is the unmodified GNU GPL version 3 text from https://www.gnu.org/licenses/gpl-3.0.txt, used with the LGPLv3 text shipped in the luatool package. It does not license this repository's own code under the GPL.
+- GPL-2.0.txt: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+- GPL-3.0.txt: https://www.gnu.org/licenses/gpl-3.0.txt
+
+These unmodified texts accompany luatool's GPL-2.0-or-later source header and upstream LGPLv3 LICENSE. They do not license this repository's own code under the GPL.

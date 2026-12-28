@@ -18,6 +18,7 @@ pkgs.stdenv.mkDerivation {
   };
   dontBuild = true;
   installPhase = ''
+    install -Dm644 ${../../third-party-licenses/GPL-2.0.txt} "$out/share/licenses/luatool/GPL-2.0.txt"
     install -Dm644 ${../../third-party-licenses/GPL-3.0.txt} "$out/share/licenses/luatool/GPL-3.0.txt"
     install -Dm644 LICENSE "$out/share/licenses/luatool/LICENSE"
     mkdir -p $out/bin $out/lib/luatool
@@ -31,7 +32,12 @@ pkgs.stdenv.mkDerivation {
   meta = {
     description = "LuatOS serial flashing utility";
     homepage = "https://github.com/kicer/luatool";
-    license = lib.licenses.lgpl3Only;
+    # LICENSE is LGPLv3, while luatool.py retains GPLv2-or-later.
+    # Preserve both upstream notices rather than discarding the file header.
+    license = [
+      lib.licenses.gpl2Plus
+      lib.licenses.lgpl3Only
+    ];
     platforms = lib.platforms.linux;
     mainProgram = "luatool";
   };

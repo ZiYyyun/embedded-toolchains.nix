@@ -12,7 +12,7 @@
 
 | 组件 | 核实到的许可 / 状态 | 当前处理 |
 | --- | --- | --- |
-| luatool | 固定提交根目录 LICENSE：LGPL-3.0 | 标记 LGPL-3.0-only，保留源文件，随包安装 LGPL 和其引用的 GPLv3 文本 |
+| luatool | 根目录 LICENSE：LGPL-3.0；luatool.py 文件头：GPL-2.0-or-later | 元数据同时列出两项，保留文件头和 LGPL、GPLv2、GPLv3 文本 |
 | luatos-utils / mkscriptbin | 固定提交根目录 LICENSE：MIT | 保留上游版权与许可，随包安装 LICENSE；补丁单独保存在仓库 |
 | luatos-cli | 固定 Gitee 提交 LICENSE：MIT，Wendal Chen，2026 | 保留版权与许可，随包安装 LICENSE；Rust 依赖各自许可另行适用 |
 | LuaTools Windows GUI | 未核实到自由许可或再分发授权 | 保持 unfree，只从上游获取；不镜像 exe，不发布它的构建产物 |
@@ -22,6 +22,10 @@
 | SEGGER | 外部手动安装物，具体安装版本的条款适用 | 只提供 launcher，不复制 J-Link 或 Embedded Studio 安装物 |
 | ESP-IDF tools.json | 固定 v5.5.2 官方清单，Apache-2.0 许可文本已随 vendor 保存 | 不改变上游版权；更新版本时同步核对清单和许可 |
 | nixpkgs 工具 | 继承所锁定 nixpkgs 各包元数据 | 不统一改成仓库许可；unfree 放行仅用于求值，不授予使用或分发权 |
+
+## luatool 的逐文件声明
+
+固定版本 luatool/luatool.py 第 8–10 行声明 GPL 第 2 版或更新版本，根目录 LICENSE 则为 LGPL 第 3 版。仅根据 GitHub 的仓库级许可证识别结果标为 LGPL-3.0-only 不完整。本仓库不消除这些不同声明，使用多许可证元数据列出 GPL-2.0-or-later 和 LGPL-3.0-only，并随包提供对应文本及保留原文件头。此记录不表示每个文件都可在两种许可间自由任选；按具体文件适用的原声明处理。
 
 ## 杰理的 license 文件不是开源许可证
 
