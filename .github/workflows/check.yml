@@ -27,7 +27,7 @@ jobs:
       - name: Validate third-party flake index output
         run: |
           nix run --accept-flake-config github:NixOS/nixos-search#flake-info -- \
-            --json flake "path:$GITHUB_WORKSPACE" > "$RUNNER_TEMP/flake-info.json"
+            --json flake "github:$GITHUB_REPOSITORY/$GITHUB_SHA" > "$RUNNER_TEMP/flake-info.json"
           jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/flake-info.json"
       - uses: actions/upload-artifact@v4
         with:

@@ -1,4 +1,4 @@
-# embedded-toolchains.nix
+![embedded-toolchains.nix — Nix tools for embedded development](assets/banner.png)
 
 | 厂商 / 主控 | 工具链 / 工具 | 环境 |
 | --- | --- | --- |
