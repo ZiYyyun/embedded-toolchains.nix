@@ -5,14 +5,14 @@
 | 接口 | 内容 | 当前验证 |
 | --- | --- | --- |
 | luatool | 固定上游提交的 Python 串口工具 | 已构建，--help 通过 |
-| luatos-utils | 目前仅打包 mkscriptbin，不含上游所有脚本 | 已构建，无参数用法输出通过 |
-| luatos-cli | 固定 Gitee 提交的 Rust CLI | 求值通过，实际构建待完成 |
+| luatos-utils | 目前仅打包 mkscriptbin，不含上游所有脚本 | 已构建，实际生成脚本镜像检查通过；已修复上游路径分配越界 |
+| luatos-cli | 固定 Gitee 提交的 Rust CLI | 求值通过；构建停留在依赖获取阶段后中止，未验证成功 |
 | luatools | Wine GUI，独立可写前缀 | 已提取，GUI/下载源/运行未验证 |
 | riscv64-compat | 指定 GCC 和 binutils 的前缀别名 | 构建与 gcc --version 检查通过 |
 | jieli-setup | 显式下载/SDK 克隆命令 | 包构建与 Bash 语法通过；未运行安装 |
 | stm | ARM GCC、ST-Link、OpenOCD 等 | 最小 ARM 目标文件编译通过，未连接硬件 |
 | luatos | 三类交叉工具链及自定义工具 | RISC-V 最小编译与别名检查通过，具体芯片 SDK 未验证 |
-| esp | ESP-IDF 与独立旧版依赖 | 禁用 IFD 的求值检查；固件构建/烧录待验证 |
+| esp | ESP-IDF 与独立旧版依赖 | 已通过禁用 IFD 的求值检查；固件构建/烧录待验证 |
 | nordic | 通用 GCC、OpenOCD、probe-rs 等 | 不含 nrfutil/J-Link，不声明完整 nRF SDK 支持 |
 | segger | steam-run-free 环境中的外部 J-Link launcher | 安装物需用户提供，设备未验证 |
 | jieli | 通用构建依赖与显式初始化命令 | 厂商工具链下载、SDK 编译、烧录待验证 |
@@ -37,3 +37,9 @@ nix flake check --no-build --option allow-import-from-derivation false
 nix build .#luatool .#luatos-utils .#jieli-setup .#riscv64-compat --no-link
 nix build .#checks.x86_64-linux.cross-compilers .#checks.x86_64-linux.compiler-alias --no-link
 ```
+
+## 首批验证结果
+
+全量 flake 输出已通过禁止 IFD 的求值检查；格式、Bash 语法、ESP 编辑器设置保留/备份保护验证通过。首次远端 CI（提交 721270e）已通过；后续新增了工具运行及脚本镜像回归检查，其本地检查已通过。
+
+Rust CLI 构建和官方 flake-info 的依赖下载未完成，已中止，不能视为构建或索引验证通过。3rd-party Flakes 收录申请保持待办。

@@ -1,5 +1,18 @@
 { pkgs, tools }:
 {
+  luatool-help = pkgs.runCommand "luatool-help" { } ''
+    ${tools.luatool}/bin/luatool --help > "$out"
+    grep -qi 'usage' "$out"
+  '';
+  # Exercise the real image builder using a small Lua script and its output.
+  script-image = pkgs.runCommand "luatos-script-image" { } ''
+    mkdir scripts
+    echo 'print("embedded smoke")' > scripts/main.lua
+    ${tools.luatos-utils}/bin/mkscriptbin scripts
+    test -s script.bin
+    grep -aq 'embedded smoke' script.bin
+    cp script.bin "$out"
+  '';
   # This creates actual target object files; it does not require hardware.
   cross-compilers =
     pkgs.runCommand "embedded-cross-compilers"

@@ -172,3 +172,5 @@ nix run github:nixos/nixos-search#flake-info -- \
 独立 flake 与十个 shell 已在禁止 IFD 的条件下通过完整求值。luatool、luatos-utils、jieli-setup、riscv64-compat 已构建；ARM/RISC-V 最小对象编译与别名启动检查通过。ESP 使用固定版本的本地工具清单消除上游 IFD；编辑器配置命令已验证保留用户设置与备份保护。
 
 CI 已添加基础求值及构建检查。luatos-cli 构建、flake-info 兼容性验证、GUI 与硬件验证状态见 docs/support.md。搜索目标固定为 3rd-party Flakes，申请片段和流程见 docs/search-index.md。尚未提交收录 PR、配置缓存或切换原系统仓库。
+
+首批补充：实际镜像生成测试复现并修复了上游 mkscriptbin 路径内存分配少一个字节的问题，同时修正空目录错误信息的格式符。新增运行回归检查并通过。首次远端 CI 已成功。luatos-cli 构建及 flake-info 仍待依赖获取完成后重新验证；本轮已中止对应耗时任务。

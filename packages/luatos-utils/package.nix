@@ -16,6 +16,7 @@ pkgs.stdenv.mkDerivation {
     rev = "96627486bcd3eafebfa8687f51db714f67c12e0c";
     sha256 = "sha256-eJCLEUgU2hkQDTigdM7pmHYErpof6wUvZSp83sNPOlI=";
   };
+  patches = [ ./fix-path-allocation.patch ];
   nativeBuildInputs = [ pkgs.gcc ];
   buildPhase = ''
     gcc -O2 -o mkscriptbin utils/mkscriptbin.c

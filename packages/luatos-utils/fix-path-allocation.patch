@@ -1,0 +1,28 @@
+From: embedded-toolchains.nix maintainers
+Subject: [PATCH] Allocate space for both separator and terminator
+
+The path contains a slash in addition to the terminating NUL. The original
+allocation overruns by one byte on every file and aborts with fortify enabled.
+Also correct the directory error message's pointer format.
+Remove when the pinned upstream source includes these fixes.
+
+--- a/utils/mkscriptbin.c
++++ b/utils/mkscriptbin.c
+@@ -58,7 +58,7 @@
+     closedir(dir);
+ 
+     if(file_count == 0) {
+-        fprintf(stderr, "Error : no file in %d dir", disk_path);
++        fprintf(stderr, "Error : no file in %s dir", disk_path);
+         exit(1);
+     }
+ 
+@@ -119,7 +119,7 @@
+ 
+         // open file to get file size and contents
+ 
+-        char *filename = malloc(strlen(disk_path) + strlen(current->filename) + 1);
++        char *filename = malloc(strlen(disk_path) + strlen(current->filename) + 2);
+         sprintf(filename, "%s/%s", disk_path, current->filename);
+     
+         FILE *file;
