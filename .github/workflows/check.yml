@@ -15,3 +15,21 @@ jobs:
       - run: nix build .#checks.x86_64-linux.luatool-help .#checks.x86_64-linux.script-image --no-link
       - run: nix build .#checks.x86_64-linux.cross-compilers .#checks.x86_64-linux.compiler-alias --no-link
       - run: nix build .#checks.x86_64-linux.luatos-cli-help --no-link --print-build-logs
+  flake-info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nixos-search.cachix.org
+            extra-trusted-public-keys = nixos-search.cachix.org-1:1HV3YF8az4fywnH+pAd+CXFEdpTXtv9WpoivPi+H70o=
+      - name: Validate third-party flake index output
+        run: |
+          nix run --accept-flake-config github:NixOS/nixos-search#flake-info -- \
+            --json flake "path:$GITHUB_WORKSPACE" > "$RUNNER_TEMP/flake-info.json"
+          jq -e 'type == "array" and length > 0' "$RUNNER_TEMP/flake-info.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flake-info
+          path: ${{ runner.temp }}/flake-info.json

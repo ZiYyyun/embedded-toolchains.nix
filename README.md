@@ -1,24 +1,28 @@
 # embedded-toolchains.nix
 
-面向嵌入式开发的 Nix 软件包、开发环境和厂商 SDK 适配集合，初次提取自 [ZiYyun-NixOSConfiguration](https://github.com/ZiYyyun/ZiYyun-NixOSConfiguration)。
+| 厂商 / 主控 | 工具链 / 工具 | 环境 |
+| --- | --- | --- |
+| ST · STM32 | ARM GCC、OpenOCD、ST-Link、stm32flash | `stm` |
+| Espressif · ESP32 / S3 / C3 | ESP-IDF、esptool、espflash、PlatformIO | `esp` |
+| Nordic · nRF 系列 | ARM GCC、OpenOCD、probe-rs | `nordic` |
+| 合宙 · Air780EPM / Air32F103 / ESP32-C3 | luatos-cli、luatool、mkscriptbin、ARM / RISC-V GCC | `luatos` |
+| 杰理 · AC63 / AC69 / AC79 / AC792 / AC82N | 厂商工具链与 SDK 初始化¹ | `jieli` |
+| SEGGER · J-Link | JLinkExe 启动环境¹ | `segger` |
+| NXP / 通用 ARMv7 Linux | ARMv7 GCC、UUU、U-Boot / 镜像工具 | `arm32` |
+| 通用 ARM64 Linux | AArch64 GCC、U-Boot / 镜像工具 | `arm64` |
+| 全志 · ARMv7 SoC | ARMv7 GCC、sunxi-tools | `allwinner` |
+| 瑞芯微 · RK3568 / RK3588 | AArch64 GCC、rkdeveloptool、rkflashtool | `rockchip` |
 
-首版施工中，主机平台为 `x86_64-linux`。计划覆盖 STM32、ESP32、Nordic、SEGGER、LuatOS、杰理、ARM32/ARM64 Linux、全志和瑞芯微。
+主机：`x86_64-linux`。表格列出开发工具环境，板级 SDK / 烧录验证见 [支持矩阵](docs/support.md)。¹ 厂商安装物需用户提供或显式安装；Nordic 默认不含 nrfutil / J-Link。
 
 ```bash
-nix develop github:ZiYyyun/embedded-toolchains.nix#stm
-nix develop github:ZiYyyun/embedded-toolchains.nix#luatos
-nix run github:ZiYyyun/embedded-toolchains.nix#luatool -- --help
+nix develop github:ZiYyyun/embedded-toolchains.nix#stm  # 换成表中的环境名
+nix run github:ZiYyyun/embedded-toolchains.nix#luatos-cli -- --help
 nix build github:ZiYyyun/embedded-toolchains.nix#luatos-utils
 ```
 
-独立包：`luatool`、`luatos-utils`（目前提供 `mkscriptbin`）、`luatos-cli`、`luatools`（Wine GUI）、`riscv64-compat`、`jieli-setup`。
+独立包：`luatool` · `luatos-utils`（mkscriptbin）· `luatos-cli` · `luatools`（Wine）· `riscv64-compat` · `jieli-setup`。
 
-开发环境：`stm`、`esp`、`nordic`、`segger`、`luatos`、`jieli`、`arm32`、`arm64`、`allwinner`、`rockchip`。环境有求值和构建成本，实际验证层次见 [支持矩阵](docs/support.md)。
+杰理运行 `jieli-setup` 初始化、`jcd` 切换 SDK；SEGGER 设置 `SEGGER_JLINK_HOME` 后运行 `jlink-exe`；ESP 项目运行 `esp-configure-vscode` 配置编辑器。
 
-杰理进入 shell 后显式执行 `jieli-setup` 安装工具链与选择 SDK，使用 `jcd` 切换目录。SEGGER 需用户安装 J-Link 后设置 `SEGGER_JLINK_HOME`，以 `jlink-exe` 启动。ESP 项目可显式执行 `esp-configure-vscode` 配置编辑器；已有配置会备份，已有备份时停止。
-
-Nordic 默认环境提供 GCC、OpenOCD、probe-rs 等通用工具；`nrfutil`/J-Link 需要用户另行配置厂商许可，默认不自动接受。公共包集仅对 LuaTools、rkboot、rkbin 放行 unfree 求值；这不授予上游软件的再分发许可。overlay 消费者需在自己的 nixpkgs 配置中放行所需 unfree 包。
-
-ESP 使用单独锁定的 nixpkgs 与上游 overlay，并保留特定 ecdsa 兼容例外。通用环境不再引入 EOL .NET 6。SDK 与交叉编译目标是否匹配须按具体芯片确认。
-
-目标搜索入口为 NixOS Search **3rd-party Flakes**，通过 [`flakes/manual.toml`](https://github.com/NixOS/nixos-search/blob/main/flakes/manual.toml) 申请收录；当前尚未提交申请。详细实施步骤见 [plan.md](plan.md)，来源与许可状态见 [provenance](docs/provenance.md)。
+[实施计划](plan.md) · [支持与验证](docs/support.md) · [3rd-party Flakes 收录](docs/search-index.md) · [来源与许可](docs/provenance.md)
