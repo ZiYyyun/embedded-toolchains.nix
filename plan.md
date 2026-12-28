@@ -174,3 +174,7 @@ nix run github:nixos/nixos-search#flake-info -- \
 CI 已添加基础求值及构建检查。luatos-cli 构建、flake-info 兼容性验证、GUI 与硬件验证状态见 docs/support.md。搜索目标固定为 3rd-party Flakes，申请片段和流程见 docs/search-index.md。尚未提交收录 PR、配置缓存或切换原系统仓库。
 
 首批补充：实际镜像生成测试复现并修复了上游 mkscriptbin 路径内存分配少一个字节的问题，同时修正空目录错误信息的格式符。新增运行回归检查并通过。首次远端 CI 已成功。luatos-cli 构建及 flake-info 仍待依赖获取完成后重新验证；本轮已中止对应耗时任务。
+
+## 收录前验证进展
+
+Rust CLI 已在 CI 中完成真实构建和 --help 检查（提交 8dadf01）。工作流现包含禁止 IFD 的求值、脚本镜像生成、交叉编译、Rust CLI 和官方 flake-info 检查；后者使用公开 GitHub 提交引用并保存 JSON artifact。README 已加入项目头图及厂商/主控与工具链对照表。最新结果以 Actions 为准，收录申请只在提交对应的 CI 全绿后发起。

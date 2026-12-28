@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | luatool | 固定上游提交的 Python 串口工具 | 已构建，--help 通过 |
 | luatos-utils | 目前仅打包 mkscriptbin，不含上游所有脚本 | 已构建，实际生成脚本镜像检查通过；已修复上游路径分配越界 |
-| luatos-cli | 固定 Gitee 提交的 Rust CLI | 求值通过；构建停留在依赖获取阶段后中止，未验证成功 |
+| luatos-cli | 固定 Gitee 提交的 Rust CLI | 已由 GitHub Actions 实际构建，--help 检查通过（8dadf01） |
 | luatools | Wine GUI，独立可写前缀 | 已提取，GUI/下载源/运行未验证 |
 | riscv64-compat | 指定 GCC 和 binutils 的前缀别名 | 构建与 gcc --version 检查通过 |
 | jieli-setup | 显式下载/SDK 克隆命令 | 包构建与 Bash 语法通过；未运行安装 |
@@ -23,7 +23,7 @@
 
 ## 当前限制
 
-- 尚未申请 NixOS Search **3rd-party Flakes** 收录。
+- NixOS Search **3rd-party Flakes** 的索引检查与收录流程见 [收录说明](search-index.md)。
 - 尚未接入公共二进制缓存、定期自动更新和项目模板。
 - 原 NixOS 仓库尚未切换为消费本项目。
 - 未执行 USB/串口/调试探针/硬件烧录测试。
@@ -42,4 +42,6 @@ nix build .#checks.x86_64-linux.cross-compilers .#checks.x86_64-linux.compiler-a
 
 全量 flake 输出已通过禁止 IFD 的求值检查；格式、Bash 语法、ESP 编辑器设置保留/备份保护验证通过。首次远端 CI（提交 721270e）已通过；后续新增了工具运行及脚本镜像回归检查，其本地检查已通过。
 
-Rust CLI 构建和官方 flake-info 的依赖下载未完成，已中止，不能视为构建或索引验证通过。3rd-party Flakes 收录申请保持待办。
+Rust CLI 由 CI 的 luatos-cli-help 检查实际构建并启动验证。官方 flake-info 在独立 CI job 中针对本次公开 GitHub 提交运行，JSON 输出保存为工作流 artifact；[最新 CI 与构建记录](https://github.com/ZiYyyun/embedded-toolchains.nix/actions/workflows/check.yml)。
+
+本地网络的 Rust 依赖获取较慢，因此 Rust CLI 的完整构建证据以 CI 记录为准。
