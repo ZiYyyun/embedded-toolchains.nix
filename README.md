@@ -1,3 +1,5 @@
+[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Français](README.fr.md)
+
 ![embedded-toolchains.nix — Nix tools for embedded development](assets/banner.png)
 
 | 厂商 / 主控 | 工具链 / 工具 | 环境 |
