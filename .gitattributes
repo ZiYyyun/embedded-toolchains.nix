@@ -1,0 +1,2 @@
+# Keep the upstream EPL license byte-for-byte, including its original whitespace.
+packages/espressif-ide/LICENSE.md -whitespace
