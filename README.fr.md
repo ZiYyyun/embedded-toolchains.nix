@@ -5,7 +5,7 @@
 | Fabricant / puce | Chaîne de compilation / outils | Environnement |
 | --- | --- | --- |
 | ST · STM32 | ARM GCC, OpenOCD, ST-Link, stm32flash | `stm` |
-| Espressif · ESP32 / S3 / C3 | ESP-IDF, esptool, espflash, PlatformIO | `esp` |
+| Espressif · ESP32 / S3 / C3 | ESP-IDF, EIM, Espressif-IDE, esptool, espflash, PlatformIO | `esp` |
 | Nordic · gamme nRF | ARM GCC, OpenOCD, probe-rs | `nordic` |
 | Luat (合宙) · Air780EPM / Air32F103 / ESP32-C3 | luatos-cli, luatool, mkscriptbin, ARM / RISC-V GCC | `luatos` |
 | Jieli · AC63 / AC69 / AC79 / AC792 / AC82N | Installation de la chaîne de compilation et du SDK du fabricant¹ | `jieli` |
@@ -21,10 +21,12 @@ Hôte : `x86_64-linux`. Le tableau présente les environnements de développemen
 nix develop github:ZiYyyun/embedded-toolchains.nix#stm  # Choisissez un environnement dans le tableau
 nix run github:ZiYyyun/embedded-toolchains.nix#luatos-cli -- --help
 nix build github:ZiYyyun/embedded-toolchains.nix#luatos-utils
+nix run github:ZiYyyun/embedded-toolchains.nix#eim
+nix run github:ZiYyyun/embedded-toolchains.nix#espressif-ide
 ```
 
-Paquets individuels : `luatool` · `luatos-utils` (mkscriptbin) · `luatos-cli` · `luatools` (Wine) · `riscv64-compat` · `jieli-setup`.
+Paquets individuels : `eim` · `espressif-ide` · `luatool` · `luatos-utils` (mkscriptbin) · `luatos-cli` · `luatools` (Wine) · `riscv64-compat` · `jieli-setup`.
 
 Pour Jieli, lancez `jieli-setup` pour l’initialisation et `jcd` pour changer de répertoire SDK. Pour SEGGER, définissez `SEGGER_JLINK_HOME`, puis lancez `jlink-exe`. Dans un projet ESP, utilisez `esp-configure-vscode` pour configurer l’éditeur.
 
-Documentation détaillée (en chinois) : [plan de réalisation](plan.md) · [prise en charge et validation](docs/support.md) · [référencement dans 3rd-party Flakes](docs/search-index.md) · [provenance](docs/provenance.md) · [analyse des licences](docs/licensing.md).
+[Interfaces graphiques Espressif](docs/esp-gui.md) · Documentation détaillée (en chinois) : [plan de réalisation](plan.md) · [prise en charge et validation](docs/support.md) · [référencement dans 3rd-party Flakes](docs/search-index.md) · [provenance](docs/provenance.md) · [analyse des licences](docs/licensing.md).

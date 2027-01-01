@@ -4,6 +4,8 @@
 
 | 接口 | 内容 | 当前验证 |
 | --- | --- | --- |
+| eim | 官方 ESP-IDF Installation Manager 0.23.4，GUI / CLI | 本地构建、CLI、pip / venv / SSL / FHS 子进程测试通过；GUI 安装向导系统与 Python 检查通过 |
+| espressif-ide | 官方 Eclipse IDE 4.5.0，含 Java 25 | 本地构建、headless 插件清单、GUI 工作区 / ESP-IDF Manager、从 IDE 启动固定版本 EIM 通过 |
 | luatool | 固定上游提交的 Python 串口工具 | 已构建，--help 通过 |
 | luatos-utils | 目前仅打包 mkscriptbin，不含上游所有脚本 | 已构建，实际生成脚本镜像检查通过；已修复上游路径分配越界 |
 | luatos-cli | 固定 Gitee 提交的 Rust CLI | 已由 GitHub Actions 实际构建，--help 检查通过（8dadf01） |
@@ -27,6 +29,7 @@
 - 尚未接入公共二进制缓存、定期自动更新和项目模板。
 - 原 NixOS 仓库尚未切换为消费本项目。
 - 未执行 USB/串口/调试探针/硬件烧录测试。
+- 乐鑫 GUI 的用法、维护期限与验证边界见 [图形工具说明](esp-gui.md)；未完成 EIM SDK 下载或固件构建验证。
 - public flake 对 LuaTools、rkboot、rkbin 以及尚未获开源授权的自有辅助脚本放行 unfree 求值；再分发仍遵守上游许可。Nordic 厂商工具需用户自行配置许可。
 - Wine GUI 以及厂商安装脚本会操作用户目录，只有显式执行才运行。
 

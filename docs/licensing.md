@@ -2,6 +2,8 @@
 
 核查日期：2026-12-28。下面记录核实到的许可和当前发布方式；未找到再分发授权的部分不声明为可再分发。
 
+乐鑫 GUI 补充核查：2027-01-02。
+
 ## 结论
 
 本仓库发布 Nix 表达式、辅助脚本和第三方工具的获取方式。搜索收录展示元数据，不等于获得厂商工具的分发权，也不等于 NixOS 项目背书。当前不托管厂商安装包，不提供这些安装包或受限产物的二进制缓存。
@@ -12,6 +14,8 @@
 
 | 组件 | 核实到的许可 / 状态 | 当前处理 |
 | --- | --- | --- |
+| EIM 0.23.4 | 官方源码 LICENSE：Apache-2.0 | 固定官方 GUI deb；保存原始内容、前端资源插件与上游 LICENSE，不要求用户运行 npm |
+| Espressif-IDE 4.5.0 | 乐鑫插件 EPL-2.0；内置 OpenJDK GPL-2.0-only WITH Classpath-exception-2.0；其他组件按各自声明 | 完整保留官方发行目录中的 notice、组件说明及 JRE legal，另附插件 EPL 文本；不重写为单一仓库许可 |
 | luatool | 根目录 LICENSE：LGPL-3.0；luatool.py 文件头：GPL-2.0-or-later | 元数据同时列出两项，保留文件头和 LGPL、GPLv2、GPLv3 文本 |
 | luatos-utils / mkscriptbin | 固定提交根目录 LICENSE：MIT | 保留上游版权与许可，随包安装 LICENSE；补丁单独保存在仓库 |
 | luatos-cli | 固定 Gitee 提交 LICENSE：MIT，Wendal Chen，2026 | 保留版权与许可，随包安装 LICENSE；Rust 依赖各自许可另行适用 |
@@ -42,6 +46,9 @@ jieli-setup 的脚本内容与厂商安装物是不同对象：Nix 构建只生�
 
 ## 证据
 
+- [EIM 固定版本 LICENSE](https://github.com/espressif/idf-im-ui/blob/v0.23.4/LICENSE)
+- [Espressif-IDE 固定版本 LICENSE](https://github.com/espressif/idf-eclipse-plugin/blob/v4.5.0/LICENSE.md)
+- [OpenJDK GPLv2 + Classpath Exception](https://openjdk.org/legal/gplv2+ce.html)；官方 IDE 内置 JRE 的具体条款保存在其 `jre/legal` 目录。
 - [GitHub：Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 - [Nixpkgs：meta.license 与 unfree 分类](https://nixos.org/manual/nixpkgs/unstable/#sec-meta-license)
 - [杰理官方：安装工具链](https://doc.zh-jieli.com/Tools/zh-cn/dev_tools/dev_env/jl_toolchain.html)

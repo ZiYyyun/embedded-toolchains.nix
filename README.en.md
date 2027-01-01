@@ -5,7 +5,7 @@
 | Vendor / chip | Toolchain / tools | Environment |
 | --- | --- | --- |
 | ST · STM32 | ARM GCC, OpenOCD, ST-Link, stm32flash | `stm` |
-| Espressif · ESP32 / S3 / C3 | ESP-IDF, esptool, espflash, PlatformIO | `esp` |
+| Espressif · ESP32 / S3 / C3 | ESP-IDF, EIM, Espressif-IDE, esptool, espflash, PlatformIO | `esp` |
 | Nordic · nRF family | ARM GCC, OpenOCD, probe-rs | `nordic` |
 | Luat (合宙) · Air780EPM / Air32F103 / ESP32-C3 | luatos-cli, luatool, mkscriptbin, ARM / RISC-V GCC | `luatos` |
 | Jieli · AC63 / AC69 / AC79 / AC792 / AC82N | Vendor toolchain and SDK setup¹ | `jieli` |
@@ -21,10 +21,12 @@ Host: `x86_64-linux`. The table lists development tool environments; see the [su
 nix develop github:ZiYyyun/embedded-toolchains.nix#stm  # Use an environment name from the table
 nix run github:ZiYyyun/embedded-toolchains.nix#luatos-cli -- --help
 nix build github:ZiYyyun/embedded-toolchains.nix#luatos-utils
+nix run github:ZiYyyun/embedded-toolchains.nix#eim
+nix run github:ZiYyyun/embedded-toolchains.nix#espressif-ide
 ```
 
-Standalone packages: `luatool` · `luatos-utils` (mkscriptbin) · `luatos-cli` · `luatools` (Wine) · `riscv64-compat` · `jieli-setup`.
+Standalone packages: `eim` · `espressif-ide` · `luatool` · `luatos-utils` (mkscriptbin) · `luatos-cli` · `luatools` (Wine) · `riscv64-compat` · `jieli-setup`.
 
 For Jieli, run `jieli-setup` to initialize and `jcd` to switch SDK directories. For SEGGER, set `SEGGER_JLINK_HOME`, then run `jlink-exe`. In an ESP project, run `esp-configure-vscode` to configure the editor.
 
-Further documentation (Chinese): [implementation plan](plan.md) · [support and validation](docs/support.md) · [3rd-party Flakes indexing](docs/search-index.md) · [provenance](docs/provenance.md) · [license review](docs/licensing.md).
+[Espressif GUIs](docs/esp-gui.md) · Further documentation (Chinese): [implementation plan](plan.md) · [support and validation](docs/support.md) · [3rd-party Flakes indexing](docs/search-index.md) · [provenance](docs/provenance.md) · [license review](docs/licensing.md).

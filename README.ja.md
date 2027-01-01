@@ -5,7 +5,7 @@
 | メーカー / チップ | ツールチェーン / ツール | 環境 |
 | --- | --- | --- |
 | ST · STM32 | ARM GCC、OpenOCD、ST-Link、stm32flash | `stm` |
-| Espressif · ESP32 / S3 / C3 | ESP-IDF、esptool、espflash、PlatformIO | `esp` |
+| Espressif · ESP32 / S3 / C3 | ESP-IDF、EIM、Espressif-IDE、esptool、espflash、PlatformIO | `esp` |
 | Nordic · nRF シリーズ | ARM GCC、OpenOCD、probe-rs | `nordic` |
 | Luat（合宙）· Air780EPM / Air32F103 / ESP32-C3 | luatos-cli、luatool、mkscriptbin、ARM / RISC-V GCC | `luatos` |
 | Jieli（杰理）· AC63 / AC69 / AC79 / AC792 / AC82N | メーカー製ツールチェーンと SDK のセットアップ¹ | `jieli` |
@@ -21,10 +21,12 @@
 nix develop github:ZiYyyun/embedded-toolchains.nix#stm  # 表にある環境名に置き換えてください
 nix run github:ZiYyyun/embedded-toolchains.nix#luatos-cli -- --help
 nix build github:ZiYyyun/embedded-toolchains.nix#luatos-utils
+nix run github:ZiYyyun/embedded-toolchains.nix#eim
+nix run github:ZiYyyun/embedded-toolchains.nix#espressif-ide
 ```
 
-個別パッケージ：`luatool` · `luatos-utils`（mkscriptbin）· `luatos-cli` · `luatools`（Wine）· `riscv64-compat` · `jieli-setup`。
+個別パッケージ：`eim` · `espressif-ide` · `luatool` · `luatos-utils`（mkscriptbin）· `luatos-cli` · `luatools`（Wine）· `riscv64-compat` · `jieli-setup`。
 
 Jieli は `jieli-setup` で初期設定し、`jcd` で SDK ディレクトリを切り替えます。SEGGER は `SEGGER_JLINK_HOME` を設定してから `jlink-exe` を実行します。ESP プロジェクトでは `esp-configure-vscode` でエディターを設定できます。
 
-詳細ドキュメント（中国語）：[実装計画](plan.md) · [対応状況と検証](docs/support.md) · [3rd-party Flakes への登録](docs/search-index.md) · [出典](docs/provenance.md) · [ライセンス調査](docs/licensing.md)。
+[Espressif GUI](docs/esp-gui.md) · 詳細ドキュメント（中国語）：[実装計画](plan.md) · [対応状況と検証](docs/support.md) · [3rd-party Flakes への登録](docs/search-index.md) · [出典](docs/provenance.md) · [ライセンス調査](docs/licensing.md)。

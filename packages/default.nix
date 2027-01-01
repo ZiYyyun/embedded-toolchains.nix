@@ -1,5 +1,12 @@
 { pkgs }:
+let
+  eim = import ./eim/package.nix { inherit pkgs; };
+in
 {
+  inherit eim;
+  espressif-ide = import ./espressif-ide/package.nix {
+    inherit pkgs eim;
+  };
   luatool = pkgs.callPackage ./luatool/package.nix { };
   luatos-utils = pkgs.callPackage ./luatos-utils/package.nix { };
   luatos-cli = pkgs.callPackage ./luatos-cli/package.nix { };

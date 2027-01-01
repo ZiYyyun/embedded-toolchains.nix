@@ -180,3 +180,7 @@ CI 已添加基础求值及构建检查。luatos-cli 构建、flake-info 兼容�
 Rust CLI 已在 CI 中完成真实构建和 --help 检查（提交 8dadf01）。工作流现包含禁止 IFD 的求值、脚本镜像生成、交叉编译、Rust CLI 和官方 flake-info 检查；后者使用公开 GitHub 提交引用并保存 JSON artifact。README 已加入项目头图及厂商/主控与工具链对照表。最新结果以 Actions 为准，收录申请只在提交对应的 CI 全绿后发起。
 
 许可核查：docs/licensing.md 记录已核实的上游条款与证据。自有 helper 尚未获得开源授权，保留索引申请并如实标记 unfree；不把杰理无需激活 license 文件误解为二进制再分发授权。开源原生包随安装结果保留许可证文本。CI 对全部索引记录检查许可非空及 package_problems 为空。
+
+## 乐鑫图形工具（2027-01-02）
+
+新增 `eim` 0.23.4 与 `espressif-ide` 4.5.0 独立包，加入 `esp` 环境并同步中英日法 README。使用官方固定校验值的 Linux 发布物及应用专用 FHS 环境；前端无需用户运行 npm，Python / pip / venv 与原生库由 Nix 提供。两个包已在本地构建；EIM 官方向导的系统与 Python 检查、IDE Java / 插件清单 / GUI 工作区，以及 IDE 启动 EIM 的联动均通过。新增 CI `esp-gui` job 运行构建和子进程检查。完整 SDK 安装、固件编译和硬件验证仍未执行；用法与维护期限见 [说明](docs/esp-gui.md)。

@@ -33,3 +33,12 @@ jobs:
         with:
           name: flake-info
           path: ${{ runner.temp }}/flake-info.json
+  esp-gui:
+    # Ubuntu 22.04 permits the unprivileged user namespaces used by buildFHSEnv.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+      - run: nix build .#eim .#espressif-ide --no-link --print-build-logs
+      - run: bash scripts/test-eim.sh "$(nix path-info .#eim)"
+      - run: bash scripts/test-espressif-ide.sh "$(nix path-info .#espressif-ide)"

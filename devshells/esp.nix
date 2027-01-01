@@ -1,6 +1,11 @@
 # ESP32 devShell，pkgs 必须由 flake 传入（nixpkgs 25.11 + nixpkgs-esp overlay，
 # esp-idf-full 依赖 python310），`nix develop esp.nix` 会失败。
-{ pkgs, mkEmbeddedMcuShell }:
+{
+  pkgs,
+  mkEmbeddedMcuShell,
+  eim,
+  espressif-ide,
+}:
 
 let
   embeddedPackages = import ../lib/embedded-packages.nix { inherit pkgs; };
@@ -9,6 +14,8 @@ mkEmbeddedMcuShell {
   inherit pkgs;
   name = "esp";
   packages = [
+    eim
+    espressif-ide
     pkgs.esp-idf-full
     (pkgs.writeShellScriptBin "esp-configure-vscode" ''
       exec ${pkgs.python3}/bin/python3 ${../scripts/esp-configure-vscode.py} "$IDF_PATH"
@@ -16,6 +23,8 @@ mkEmbeddedMcuShell {
   ]
   ++ embeddedPackages.esp;
   tools = [
+    "eim (official ESP-IDF installation manager GUI / CLI)"
+    "espressif-ide (official Eclipse-based IDE)"
     "idf.py (ESP-IDF framework)"
     "esptool / espflash / platformio (flashing)"
     "openocd / probe-rs / dfu-util (debug)"

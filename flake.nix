@@ -61,6 +61,8 @@
         // {
           esp = import ./devshells/esp.nix {
             pkgs = espPkgs;
+            eim = tools.eim;
+            espressif-ide = tools.espressif-ide;
             mkEmbeddedMcuShell = import ./lib/embedded-mcu-shell.nix;
           };
         };
